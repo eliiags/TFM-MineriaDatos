@@ -1,0 +1,323 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Stand-in for the cross-validation results the %cruzadaSVMbin macro
+5             leaves in the dataset FINAL: 7 cross-validation error rates (media) per run. */
+6          %macro mockfinal;
+7            %do n=1 %to 17;
+8              data final&n;
+9                do rep=1 to 7;
+10                 media = 0.20 + mod(rep*5 + &n*3, 13)/150;
+11                 output;
+12               end;
+13               drop rep;
+14             run;
+15             data final&n; set final&n; modelo=&n; run;
+16           %end;
+17         %mend;
+18         %mockfinal
+19
+20         data union_svm;
+
+NOTE: The data set WORK.FINAL1 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL1.
+NOTE: The data set WORK.FINAL1 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL2 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL2.
+NOTE: The data set WORK.FINAL2 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.FINAL3 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL3.
+NOTE: The data set WORK.FINAL3 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.FINAL4 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL4.
+NOTE: The data set WORK.FINAL4 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL5 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL5.
+NOTE: The data set WORK.FINAL5 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL6 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL6.
+NOTE: The data set WORK.FINAL6 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL7 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL7.
+NOTE: The data set WORK.FINAL7 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL8 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL8.
+NOTE: The data set WORK.FINAL8 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL9 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL9.
+NOTE: The data set WORK.FINAL9 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL10 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL10.
+NOTE: The data set WORK.FINAL10 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.FINAL11 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL11.
+NOTE: The data set WORK.FINAL11 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL12 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL12.
+NOTE: The data set WORK.FINAL12 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL13 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL13.
+NOTE: The data set WORK.FINAL13 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL14 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL14.
+NOTE: The data set WORK.FINAL14 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL15 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL15.
+NOTE: The data set WORK.FINAL15 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL16 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL16.
+NOTE: The data set WORK.FINAL16 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.FINAL17 has 7 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.FINAL17.
+NOTE: The data set WORK.FINAL17 has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         set final1 final2 final3 final4 final5 final6
+22         	final7 final8 final9 final10 final11 final12
+23         	final13 final14 final15 final16 final17; run;
+
+NOTE: There were 7 observations read from the data set WORK.FINAL1.
+NOTE: There were 7 observations read from the data set WORK.FINAL2.
+NOTE: There were 7 observations read from the data set WORK.FINAL3.
+NOTE: There were 7 observations read from the data set WORK.FINAL4.
+NOTE: There were 7 observations read from the data set WORK.FINAL5.
+NOTE: There were 7 observations read from the data set WORK.FINAL6.
+NOTE: There were 7 observations read from the data set WORK.FINAL7.
+NOTE: There were 7 observations read from the data set WORK.FINAL8.
+NOTE: There were 7 observations read from the data set WORK.FINAL9.
+NOTE: There were 7 observations read from the data set WORK.FINAL10.
+NOTE: There were 7 observations read from the data set WORK.FINAL11.
+NOTE: There were 7 observations read from the data set WORK.FINAL12.
+NOTE: There were 7 observations read from the data set WORK.FINAL13.
+NOTE: There were 7 observations read from the data set WORK.FINAL14.
+NOTE: There were 7 observations read from the data set WORK.FINAL15.
+NOTE: There were 7 observations read from the data set WORK.FINAL16.
+NOTE: There were 7 observations read from the data set WORK.FINAL17.
+NOTE: The data set WORK.UNION_SVM has 119 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+24
+25         ods html close;
+26         ods preferences;
+NOTE: ODS HTML: Destination opened (file=sashtml.htm).
+27         ods graphics on / reset=all;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+28         ods graphics off;
+NOTE: ODS Graphics is OFF.
+29         proc boxplot data=union_svm;
+30         	plot media*modelo;
+31         	label modelo = 'Modelo';
+32         	label media  = 'Tasa de fallos';
+33         run;
+NOTE: PROCEDURE BOXPLOT used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.12 seconds
+      
+

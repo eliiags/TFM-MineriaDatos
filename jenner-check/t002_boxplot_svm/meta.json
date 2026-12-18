@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_boxplot_svm",
+  "source_file": "4_svm.sas",
+  "source_blob_sha": "ef4fa33449f1b620887a2393e27c624fabf17e10",
+  "source_commit": "a233c5c0ac56b4709eea4b858733c8c88db1c5e1",
+  "notes": "Mock final1..17 stand in for %cruzadaSVMbin results; their union_svm step and PROC BOXPLOT run as written."
+}
