@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T17:48:13.413270Z",
+  "_captured_run_id": "r_7fe2940ea652473cb051673912a090ea",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.UNION_SVM has 119 observations and 2 variables.",
+    "NOTE: PROCEDURE BOXPLOT used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

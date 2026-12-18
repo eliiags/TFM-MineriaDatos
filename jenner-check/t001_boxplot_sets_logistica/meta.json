@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_boxplot_sets_logistica",
+  "source_file": "1_SeleccionRegresionLog.sas",
+  "source_blob_sha": "2f326ad37dedabe8123705976daab0da9303eb89",
+  "source_commit": "a233c5c0ac56b4709eea4b858733c8c88db1c5e1",
+  "notes": "Mock finalset1..11 stand in for %cruzadalogistica results; their unionsets step and PROC BOXPLOT run as written."
+}
